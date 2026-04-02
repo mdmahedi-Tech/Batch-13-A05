@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Issues Tracker</title>
+    <!-- daisyui and tailwind -->
+     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+     <!-- font awesome cdn -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- css link -->
+     <link rel="stylesheet" href="./css/styles.css">
+ 
+
+    
+
+</head>
+<body>
+    <!-- navabr -->
+    <section class=" flex justify-between items-center">
+      
+     <div class="navbar bg-base-100 shadow-sm flex justify-between items-center">
+         <div class="flex items-center">
+            <img src="./assets/github-logo.png" class="w-10 h-10">
+            <a class="btn btn-ghost text-xl">GitHub Issues Tracker</a>
+         </div>
+    <div class="flex gap-2">
+       <input id="input" type="text" placeholder="Search" class="input input-bordered w-24 md:w-auto" />
+      <div class="dropdown dropdown-end">
+        <button id="search-btn" class="btn btn-active btn-primary">+ New Repository</button>
+     
+    </div>
+  </div>
+</div>   
+
+    </section>
+<!-- all buttons -->
+ <section class="rounded-sm w-4/6 mx-auto mt-20 bg-white shadow-sm p-4">
+    <!-- <p class="text-2xl font-bold">All Issues</p> -->
+<button id="btn-all" class="btn px-8 buttons">All</button>
+<button id="btn-open" class="btn px-10 buttons">Open</button>
+<button id="btn-closed" class="btn px-10 buttons">Closed</button>
+ </section>
+ <!-- all issues section -->
+  <section class="rounded-sm w-4/6 mx-auto mt-8 bg-white shadow-sm p-4 flex justify-between items-center">
+   <div id="all-issues" class="flex justify-between items-center">
+        <div>
+            <img src="./assets/Aperture.png" alt="">
+        </div>
+        <div>
+            <h1 class="text-2xl font-bold"><span id="totalcards">0</span> issues</h1>
+            <p class="text-slate-500">Track and manage your project issues</p>
+        </div>
+   </div>
+   <div class="flex items-center gap-4">
+       <div class="flex items-center gap-2">
+          <span class="badge badge-xs bg-green-600"></span>
+          <span>open</span>
+       </div>
+         <div class="flex items-center gap-2">
+          <span class="badge badge-xs bg-red-500"></span>
+          <span>closed</span>
+          </div>
+   </div>
+
+   
+  </section>
+  
+  <!-- modal start -->
+  
+<dialog id="my_modal" class="modal">
+  <div class="modal-box">
+   <div id="details-container">
+
+   </div>
+    <div class="modal-action">
+      <form method="dialog">
+        <!-- if there is a button in form, it will close the modal -->
+        <button class="btn btn-primary">Close</button>
+      </form>
+    </div>
+  </div>
+</dialog>
+   <!-- modal end -->
+  <!-- all cards -->
+   <section id="all_cards_containers" class="rounded-sm card shadow-xl w-4/6 mx-auto mt-8 gap-4 bg-white shadow-sm p-4 grid sm:grid-cols-2 lg:grid-cols-4">
+     
+    
+   
+   </section>
+    <!-- loadig spinner -->
+   <div id="loading-spinner" class="text-center">
+    <span class="loading loading-spinner loading-xl text-center"></span>
+   </div>
+    <!-- js file -->
+     <script src="./scripts/index.js"></script>
+     <!-- <script src="./scripts/test.js"></script> -->
+</body>
+</html>
