@@ -206,9 +206,9 @@ document.getElementById('search-btn').addEventListener('click',()=>{
 
 // count update
 
-// function updateTotalCount(data){
-//   document.getElementById("totalcards").innerText = data.length;
-// }
+function updateTotalCount(data){
+  document.getElementById("totalcards").innerText = data.length;
+}
 
 
   
