@@ -11,7 +11,7 @@ document.getElementById('login-btn').addEventListener('click',()=>{
    // match the value and access to next page
     if(usrvalue=='admin' && pasValue=='admin123'){
    alert('login successfull')
-   window.location.assign("/homes.html")
+   window.location.assign("/home.html")
     }
     else{ 
         alert('login failed')

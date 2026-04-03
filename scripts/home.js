@@ -1,12 +1,5 @@
-        // loadingspinner
-const loadingspinner=document.getElementById('loading-spinner')
-document.addEventListener("DOMContentLoaded", () => {
+        
 
-loadAllCards();
-
-document.getElementById("btn-all").classList.add("active");
-
-});
 
 
 // filter card
@@ -34,6 +27,15 @@ document.getElementById("btn-closed").addEventListener("click", () => {
     filterCards("closed");
 });
 
+const loadingspinner=document.getElementById('buttonslist')
+document.addEventListener("DOMContentLoaded", () => {
+
+loadAllCards();
+
+document.getElementById("btn-all").classList.add("active");
+
+});
+
 // buttons claslist add
 
 const inactivebuttons=document.querySelectorAll('.buttons');
@@ -55,7 +57,7 @@ function removespinner(){
 loadingspinner.classList.add('hidden')
 }
             
-// load all card from api
+// load all cards from api
 loadAllCards=()=>{
     addingspinner()
     const url="https://phi-lab-server.vercel.app/api/v1/lab/issues";
@@ -78,7 +80,7 @@ fetch(url)
 .then((res)=>res.json())
 .then((details)=>cardDetailsDisplay(details.data));
 }
-//display all cards
+
 cardDetailsDisplay=(detail)=>{
     console.log(detail)
     const detailscard=document.getElementById('details-container');
@@ -128,7 +130,7 @@ cardDetailsDisplay=(detail)=>{
 }
 
 
-
+//display all cards
 displayAllCards=(datas)=>{
     
     const allcardscontainer=document.getElementById('all_cards_containers')
@@ -166,7 +168,7 @@ displayAllCards=(datas)=>{
            ${data.priority}
           </p>
         </div>
-         <!-- <p class="status">: "open",</p> -->
+        
         
         <h1 class="title text-xl font-bold"> "${data.title}"</h1> 
         <p class="description text-slate-500"> "${data.description}"</p>
@@ -174,8 +176,8 @@ displayAllCards=(datas)=>{
         <div>
         ${labels}
         </div>
-        <button>clik here</button>
-        <p class="author text-slate-500">: "${data.author}"</p>
+      
+        <p class="author text-slate-500 mt-4">: "${data.author}"</p>
         <p class="updatedAt text-slate-500">:  "${data.updatedAt}"</p>
         </div>
        
