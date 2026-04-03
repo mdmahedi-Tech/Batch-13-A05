@@ -73,6 +73,65 @@ loadAllCards=()=>{
     });
     
 }
+
+//display all cards
+displayAllCards=(datas)=>{
+    
+    const allcardscontainer=document.getElementById('all_cards_containers')
+    allcardscontainer.innerHTML="";
+    datas.forEach(data => {
+        const labels=data.labels.map(label=>
+            
+            
+            `<span class="text-blue-100 bg-yellow-700 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded-full">
+                ${label}
+            </span>
+       
+            `
+        ).join('');
+        // create a div
+    
+        const divs=document.createElement('div');
+        divs.classList=`border-t-6 ${data.status === "open" ? "border-green-500" : "border-red-400"}`
+
+        divs.innerHTML=`
+        
+     
+    <div onclick="cardDetails(${data.id})" class="space-y-3 p-4 m-4 shadow-md w-full">
+        <div class="flex justify-between items-center">
+           <div>
+            
+           </div>
+          <p class="priority font-bold ${
+         data.priority === "high" 
+        ? "text-red-500" 
+        : data.priority === "medium" 
+        ? "text-yellow-400" 
+        : "text-blue-200"
+           }">
+           ${data.priority}
+          </p>
+        </div>
+        
+        
+        <h1 class="title text-xl font-bold"> ${data.title}</h1> 
+        <p class="description text-slate-500">${data.description}</p>
+        <!-- lebel -->
+        <div>
+        ${labels}
+        </div>
+      
+        <p class="author text-slate-500 mt-4">${data.author}</p>
+        <p class="updatedAt text-slate-500">${data.updatedAt}</p>
+        </div>
+       
+        
+        
+        `
+        allcardscontainer.appendChild(divs);
+    });
+//     
+}
 //details show of card
 cardDetails=(id)=>{
 const url=`https://phi-lab-server.vercel.app/api/v1/lab/issue/${id}`
@@ -130,64 +189,7 @@ cardDetailsDisplay=(detail)=>{
 }
 
 
-//display all cards
-displayAllCards=(datas)=>{
-    
-    const allcardscontainer=document.getElementById('all_cards_containers')
-    allcardscontainer.innerHTML="";
-    datas.forEach(data => {
-        const labels=data.labels.map(label=>
-            
-            
-            `<span class="text-blue-100 bg-yellow-700 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded-full">
-                ${label}
-            </span>
-       
-            `
-        ).join('');
-        // create a div
-    
-        const divs=document.createElement('div');
-        divs.classList=`border-t-6 ${data.status === "open" ? "border-green-500" : "border-red-400"}`
 
-        divs.innerHTML=`
-        
-     
-    <div onclick="cardDetails(${data.id})" class="space-y-3 p-4 m-4 shadow-md w-full">
-        <div class="flex justify-between items-center">
-           <div>
-            
-           </div>
-          <p class="priority font-bold ${
-         data.priority === "high" 
-        ? "text-red-500" 
-        : data.priority === "medium" 
-        ? "text-yellow-400" 
-        : "text-blue-200"
-           }">
-           ${data.priority}
-          </p>
-        </div>
-        
-        
-        <h1 class="title text-xl font-bold"> "${data.title}"</h1> 
-        <p class="description text-slate-500"> "${data.description}"</p>
-        <!-- lebel -->
-        <div>
-        ${labels}
-        </div>
-      
-        <p class="author text-slate-500 mt-4">: "${data.author}"</p>
-        <p class="updatedAt text-slate-500">:  "${data.updatedAt}"</p>
-        </div>
-       
-        
-        
-        `
-        allcardscontainer.appendChild(divs);
-    });
-//     
-}
 // searching part
 document.getElementById('search-btn').addEventListener('click',()=>{
     const inputsearch=document.getElementById('input');
